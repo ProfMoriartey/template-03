@@ -5,7 +5,7 @@ import { emit, getFree, on, widgets } from "@/lib/arrange";
 import { gsap, isSmall } from "@/lib/gsap";
 import { TUNE, World, type Ball, type Box } from "@/lib/physics";
 import { SUN_SHADE, sunflowerSVG } from "@/lib/sunflower";
-import { activeFrame } from "@/lib/dom";
+import { activeFrame, activeMain } from "@/lib/dom";
 import s from "./Garden.module.css";
 
 const MAX_DESKTOP = 60;
@@ -37,7 +37,10 @@ export function Garden() {
       const cell = bw / (isSmall() ? 35 : 61);
       world.gravity = TUNE.gravity * (bw / 1440) * (isSmall() ? 2 : 1);
       world.width = document.documentElement.clientWidth;
-      world.height = document.documentElement.scrollHeight;
+      // The floor is the bottom of the page on screen. Measured from the page itself, never from the
+      // document, which includes this layer and would keep it (and the scroll) as tall as the longest page.
+      const main = activeMain();
+      world.height = main ? main.offsetTop + main.offsetHeight : window.innerHeight;
       root.style.height = `${world.height}px`;
       return { cell };
     };
@@ -163,6 +166,7 @@ export function Garden() {
     };
 
     const clear = () => {
+      root.style.height = "0px";
       [...world.balls].forEach((b) => removeBall(b));
       prev.clear();
       stop();
