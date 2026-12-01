@@ -63,7 +63,7 @@ Every block in `site.pages.*.blocks` has two positions, `[column, row, width, he
 { id: "arr-meadow", kind: "arrangement", slug: "meadow", lg: [41, 6, 18, 22], sm: [10, 30, 25, 30] }
 ```
 
-Add `z` to stack overlapping cards: the default is 2, and higher sits on top. The "Do not press" button uses this. It is placed under the Butter card (`z: 3`) so only a two-cell sliver of pink shows at its edge, which makes people curious. Pressing the sliver blasts the card off it. A card that has keyboard focus always comes to the front, so the hidden button is never focused unseen.
+Add `z` to stack overlapping cards: the default is 2, and higher sits on top. The "Do not press" button uses this. It is placed under the Peony cloud card (`z: 3`) so only a sliver of pink shows at its edge on the first screen (on phones, under "In the shop this week", a short scroll down), which makes people curious. Pressing the sliver blasts the card off it. A card that has keyboard focus always comes to the front, so the hidden button is never focused unseen.
 
 `lg` is the desktop grid, 61 cells across. `sm` is the phone grid (900 px and below), 35 cells across. A cell is the board width divided by that number, so the whole page scales with the window, type included. Leave gaps; the scattered rhythm is the design. A card that uses the **same id on two pages** (here `arr-meadow`, `hours`, `footer`) moves to its new place during the page change.
 

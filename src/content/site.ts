@@ -406,6 +406,7 @@ export const site = {
           tone: "stem",
           lg: [5, 19, 16, 16],
           sm: [2, 63, 22, 27],
+          z: 3,
           title: "In the shop this week",
           items: [
             { label: "Cosmos", value: "Lochristi" },
@@ -416,7 +417,10 @@ export const site = {
           ],
           note: "Most of our flowers are grown within 40 km.",
         },
-        { id: "arr-peony", kind: "arrangement", slug: "peony", lg: [24, 21, 13, 13], sm: [20, 93, 15, 15] },
+        { id: "arr-peony", kind: "arrangement", slug: "peony", lg: [24, 21, 13, 13], sm: [20, 93, 15, 15], z: 3 },
+        // Tucked under a card with only a sliver showing, to make people curious: on desktop one cell
+        // peeks out right of Peony cloud (first screen); on phones its bottom shows under "In the shop this week"
+        { id: "do-not-press", kind: "danger", lg: [28, 23, 10, 10], sm: [6, 78, 14, 14], z: 2 },
         {
           id: "same-day",
           kind: "text",
@@ -437,10 +441,8 @@ export const site = {
           lg: [8, 39, 23, 15],
           sm: [2, 113, 31, 25],
         },
-        // Tucked under the Butter card with only a sliver showing, to make people curious
-        { id: "do-not-press", kind: "danger", lg: [41, 64, 10, 10], sm: [16, 152, 14, 14], z: 2 },
         { id: "arr-sunday", kind: "arrangement", slug: "sunday", lg: [42, 42, 14, 13], sm: [25, 64, 11, 16] },
-        { id: "arr-ranunculus", kind: "arrangement", slug: "ranunculus", lg: [35, 58, 15, 19], sm: [4, 142, 24, 30], z: 3 },
+        { id: "arr-ranunculus", kind: "arrangement", slug: "ranunculus", lg: [35, 58, 15, 19], sm: [4, 142, 24, 30] },
         {
           id: "studio-quote",
           kind: "quote",
