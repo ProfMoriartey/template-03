@@ -1,0 +1,32 @@
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+
+.spin {
+  position: absolute;
+  inset: -4%;
+  filter: drop-shadow(2px 4px 3px rgb(44 24 48 / 0.28));
+}
+
+.shade {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  pointer-events: none;
+}

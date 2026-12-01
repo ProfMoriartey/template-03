@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens. Re-theme the template by changing this block only.
+ * Physics, the sunflowers and the blast read --edit, --petal and --ground at runtime, so keep colours as hex.
+ */
+:root {
+  --ground: #efd95c;       /* page background: pollen yellow */
+  --ink: #2c1830;          /* text, dark cards */
+  --ink-soft: #5d4560;
+  --card: #fff8e8;         /* light cards */
+  --petal: #f6b3c6;        /* pink cards, highlights */
+  --stem: #9bc46d;         /* green cards */
+  --edit: #2b33d1;         /* edit mode: outlines, grid, switch, links */
+  --edit-ink: #fff8e8;     /* text on --edit */
+  --track: #d7c04a;        /* switch track at rest */
+  --line: rgb(44 24 48 / 0.16);
+
+  /* Grid: cells across on desktop and on phones. Card positions in site.ts are counted in these cells. */
+  --cells-lg: 61;
+  --cells-sm: 35;
+  --board-max: 1760px;
+
+  /* Springy ease for cards, the switch and the menu (CSS version; GSAP uses the same shape in lib/gsap.ts) */
+  --spring: linear(0, 0.009 1.2%, 0.037 2.6%, 0.153 5.9%, 0.565 15.6%, 0.75 21%, 0.88 26.5%, 0.96 32%, 1.012 38%, 1.03 44%, 1.022 52%, 1.004 66%, 1);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-card: var(--card);
+  --color-edit: var(--edit);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-instrument);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body[data-grabbing] {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--edit);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 1000;
+  background: var(--ink);
+  color: var(--card);
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Blast flash and shock ring (created by lib/blast.ts) */
+.vk-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+.vk-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 61;
+  border-radius: 50%;
+  border: 3px solid var(--edit);
+}
