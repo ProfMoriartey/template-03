@@ -439,6 +439,7 @@ export const site = {
         },
         // Tucked under the Butter card with only a sliver showing, to make people curious
         { id: "do-not-press", kind: "danger", lg: [41, 64, 10, 10], sm: [16, 152, 14, 14], z: 2 },
+        { id: "arr-sunday", kind: "arrangement", slug: "sunday", lg: [42, 42, 14, 13], sm: [25, 64, 11, 16] },
         { id: "arr-ranunculus", kind: "arrangement", slug: "ranunculus", lg: [35, 58, 15, 19], sm: [4, 142, 24, 30], z: 3 },
         {
           id: "studio-quote",

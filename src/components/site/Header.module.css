@@ -17,10 +17,13 @@
 
 /* ─── menu ─── */
 .menuWrap {
+  /* centred with auto margins, not translate: GSAP shakes this, and it replaces a CSS translate */
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
   top: var(--hc);
-  translate: -50% 0;
   pointer-events: auto;
 }
 
@@ -75,22 +78,34 @@
   background: transparent;
 }
 
-/* ─── tools: save, tidy up, switch ─── */
+/* ─── tools: save | switch | tidy up ───
+   The switch sets the size of this box; save and tidy up hang off its left and right sides,
+   so they take no room while hidden and the switch never shifts. */
 .tools {
+  --icon: max(32px, calc(var(--hc) * 1.6));
+  --icon-gap: calc(var(--hc) * 0.4);
   position: absolute;
-  right: var(--hc);
+  right: calc(var(--hc) + var(--icon) + var(--icon-gap));
   top: var(--hc);
-  display: flex;
-  align-items: center;
-  gap: calc(var(--hc) * 0.4);
   pointer-events: auto;
 }
 
+.side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin-block: auto;
+}
+.save {
+  right: calc(100% + var(--icon-gap));
+}
+.tidy {
+  left: calc(100% + var(--icon-gap));
+}
+
 .icon {
-  width: calc(var(--hc) * 1.6);
-  height: calc(var(--hc) * 1.6);
-  min-width: 32px;
-  min-height: 32px;
+  width: var(--icon);
+  height: var(--icon);
   border-radius: 50%;
   border: 0;
   display: grid;
@@ -157,9 +172,10 @@
 .ball {
   position: absolute;
   left: 0;
-  top: 50%;
-  /* centred on the track at any size (GSAP's x/y go on transform, so they add to this) */
-  translate: 0 -50%;
+  /* centred on the track with auto margins: GSAP moves this ball and would wipe a CSS translate */
+  top: 0;
+  bottom: 0;
+  margin-block: auto;
   width: calc(var(--hc) * 2);
   height: calc(var(--hc) * 2);
   min-width: 32px;
@@ -353,22 +369,21 @@
     pointer-events: none;
   }
   .tools {
+    --icon: calc(var(--hc) * 3);
+    --icon-gap: calc(var(--hc) * 0.8);
     position: fixed;
     top: auto;
-    right: auto;
-    left: 50%;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: fit-content;
     bottom: calc(var(--hc) * 2 + env(safe-area-inset-bottom, 0px));
-    translate: -50% 0;
   }
   .track {
     width: calc(var(--hc) * 6);
     height: calc(var(--hc) * 3);
   }
   .ball {
-    width: calc(var(--hc) * 3);
-    height: calc(var(--hc) * 3);
-  }
-  .icon {
     width: calc(var(--hc) * 3);
     height: calc(var(--hc) * 3);
   }
@@ -387,10 +402,10 @@
   .close {
     position: fixed;
     top: auto;
-    right: auto;
-    left: 50%;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
     bottom: calc(var(--hc) * 2 + env(safe-area-inset-bottom, 0px));
-    translate: -50% 0;
     width: calc(var(--hc) * 4);
     height: calc(var(--hc) * 4);
   }

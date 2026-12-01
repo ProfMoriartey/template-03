@@ -97,7 +97,7 @@ export function Header() {
           <div ref={tools} className={s.tools} data-shake="">
             <button
               type="button"
-              className={s.icon}
+              className={`${s.icon} ${s.side} ${s.save}`}
               data-show={ui.editing || ui.edited ? "" : undefined}
               aria-label={save.button}
               title={save.button}
@@ -111,13 +111,13 @@ export function Header() {
                 <path d="M7 4h10v16l-5-4-5 4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
               </svg>
             </button>
-            <button type="button" className={s.icon} data-show={ui.edited ? "" : undefined} aria-label={site.arrange.reset} title={site.arrange.reset} onClick={resetPage}>
+            <ArrangeSwitch />
+            <button type="button" className={`${s.icon} ${s.side} ${s.tidy}`} data-show={ui.edited ? "" : undefined} aria-label={site.arrange.reset} title={site.arrange.reset} onClick={resetPage}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                 <path d="M4 3v5h5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <ArrangeSwitch />
           </div>
         )}
       </div>

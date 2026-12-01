@@ -152,7 +152,9 @@ The "i" on each arrangement card measures the note's open size first, then tween
 
 ### Header and menu
 
-A white pill slides under the current page with a CSS `linear()` spring. On phones the menu tucks into a dot while you scroll down and comes back when you scroll up or tap it, and the switch moves to the bottom centre.
+A white pill slides under the current page with a CSS `linear()` spring. On phones the menu tucks into a dot while you scroll down and comes back when you scroll up or tap it, and the switch moves to the bottom centre. Save appears on the switch's left and Tidy up on its right. They hang off its sides, so the switch itself never shifts.
+
+Anything GSAP moves or shakes (the sunflower, the menu, the switch group) is centred with auto margins, never with CSS `translate`: GSAP folds `translate` into its own transform and clears it, which would knock those elements off centre the first time they move.
 
 ## Placeholder photos
 
