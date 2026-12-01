@@ -13,6 +13,8 @@ export type BoardItem = {
   /** Read out for the edit handle ("Move Meadow") */
   label: string;
   editable?: boolean;
+  /** Stacking order (default 2) */
+  z?: number;
   node: ReactNode;
 };
 
@@ -283,7 +285,7 @@ export function Widget({ item, path }: { item: BoardItem; path: string }) {
 
   const [c, r, w, h] = item.lg;
   const [cs, rs, ws, hs] = item.sm;
-  const style = { "--c": c, "--r": r, "--w": w, "--h": h, "--cs": cs, "--rs": rs, "--ws": ws, "--hs": hs } as CSSProperties;
+  const style = { "--c": c, "--r": r, "--w": w, "--h": h, "--cs": cs, "--rs": rs, "--ws": ws, "--hs": hs, "--z": item.z ?? 2 } as CSSProperties;
 
   return (
     <div ref={slot} className={`${s.widget} ${active ? s.active : ""}`} data-widget={item.id} style={style}>

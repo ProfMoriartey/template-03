@@ -158,7 +158,8 @@
   position: absolute;
   left: 0;
   top: 50%;
-  margin-top: calc(var(--hc) * -1);
+  /* centred on the track at any size (GSAP's x/y go on transform, so they add to this) */
+  translate: 0 -50%;
   width: calc(var(--hc) * 2);
   height: calc(var(--hc) * 2);
   min-width: 32px;
@@ -166,11 +167,6 @@
   cursor: grab;
   touch-action: none;
   z-index: 1;
-}
-@media (min-width: 901px) {
-  .ball {
-    margin-top: max(-16px, calc(var(--hc) * -1));
-  }
 }
 
 .sun {
@@ -371,7 +367,6 @@
   .ball {
     width: calc(var(--hc) * 3);
     height: calc(var(--hc) * 3);
-    margin-top: calc(var(--hc) * -1.5);
   }
   .icon {
     width: calc(var(--hc) * 3);

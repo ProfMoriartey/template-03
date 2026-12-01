@@ -58,8 +58,13 @@
   grid-column: var(--c) / span var(--w);
   grid-row: var(--r) / span var(--h);
   position: relative;
-  z-index: 2;
+  z-index: var(--z, 2);
   min-width: 0;
+}
+
+/* a card that is focused by keyboard comes to the front, so a hidden button is never focused unseen */
+.widget:has(:focus-visible) {
+  z-index: 2000 !important;
 }
 
 @media (max-width: 900px) {

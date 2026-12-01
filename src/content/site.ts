@@ -26,7 +26,8 @@ export type Tone = "card" | "petal" | "stem" | "ink" | "edit" | "ground";
 
 export type Link = { label: string; href: string };
 
-type At = { id: string; lg: Place; sm: Place };
+/** z: stacking order on the page (default 2). Higher sits on top of overlapping cards. */
+type At = { id: string; lg: Place; sm: Place; z?: number };
 
 export type Block = At &
   (
@@ -436,29 +437,30 @@ export const site = {
           lg: [8, 39, 23, 15],
           sm: [2, 113, 31, 25],
         },
-        { id: "do-not-press", kind: "danger", lg: [44, 43, 10, 10], sm: [11, 142, 14, 14] },
-        { id: "arr-ranunculus", kind: "arrangement", slug: "ranunculus", lg: [35, 58, 15, 19], sm: [4, 160, 24, 30] },
+        // Tucked under the Butter card with only a sliver showing, to make people curious
+        { id: "do-not-press", kind: "danger", lg: [42, 64, 10, 10], sm: [16, 152, 14, 14], z: 2 },
+        { id: "arr-ranunculus", kind: "arrangement", slug: "ranunculus", lg: [35, 58, 15, 19], sm: [4, 142, 24, 30], z: 3 },
         {
           id: "studio-quote",
           kind: "quote",
           tone: "ink",
           lg: [5, 58, 24, 9],
-          sm: [8, 193, 27, 17],
+          sm: [8, 175, 27, 17],
           quote: "They turned a grey Tuesday into the best smelling office in Ghent. We have had flowers every Friday since.",
           by: "Lotte, studio manager at a design office",
         },
-        { id: "hours", kind: "hours", lg: [8, 70, 17, 14], sm: [2, 213, 24, 22] },
+        { id: "hours", kind: "hours", lg: [8, 70, 17, 14], sm: [2, 195, 24, 22] },
         {
           id: "studio-arrange",
           kind: "cta",
           tone: "edit",
           lg: [33, 81, 22, 9],
-          sm: [6, 238, 29, 18],
+          sm: [6, 220, 29, 18],
           title: "Move anything on this page.",
           body: "Switch on Arrange, then drag, turn and resize the cards. Save it and you get a link to your version.",
           arrange: "Switch on Arrange",
         },
-        { id: "footer", kind: "footer", lg: [2, 93, 59, 2], sm: [2, 260, 33, 4] },
+        { id: "footer", kind: "footer", lg: [2, 93, 59, 2], sm: [2, 242, 33, 4] },
       ] as Block[],
     },
 

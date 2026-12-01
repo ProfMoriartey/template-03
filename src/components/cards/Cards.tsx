@@ -279,7 +279,7 @@ export function toItems(blocks: Block[]): BoardItem[] {
       h1Done = true;
     }
     const r = render(b, level);
-    return { id: b.id, lg: b.lg, sm: b.sm, label: r.label, editable: r.editable, node: r.node };
+    return { id: b.id, lg: b.lg, sm: b.sm, z: b.z, label: r.label, editable: r.editable, node: r.node };
   });
 }
 
